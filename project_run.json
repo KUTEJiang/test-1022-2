@@ -1,0 +1,63 @@
+{
+  "project": {
+    "path": "/data/workspace/test-1022-2",
+    "start_command": "mvn spring-boot:run"
+  },
+  "api": {
+    "base_url": "http://localhost:8080",
+    "upload": {
+      "endpoint": "/api/photos/upload",
+      "method": "POST"
+    },
+    "batch_upload": {
+      "endpoint": "/api/photos/batch-upload",
+      "method": "POST"
+    },
+    "download": {
+      "endpoint": "/api/photos/{fileId}",
+      "method": "GET"
+    },
+    "preview": {
+      "endpoint": "/api/photos/preview/{fileId}",
+      "method": "GET"
+    },
+    "list": {
+      "endpoint": "/api/photos",
+      "method": "GET"
+    },
+    "info": {
+      "endpoint": "/api/photos/{fileId}/info",
+      "method": "GET"
+    },
+    "delete": {
+      "endpoint": "/api/photos/{fileId}",
+      "method": "DELETE"
+    },
+    "update_metadata": {
+      "endpoint": "/api/photos/{fileId}/metadata",
+      "method": "PUT"
+    },
+    "statistics": {
+      "endpoint": "/api/photos/statistics",
+      "method": "GET"
+    }
+  },
+  "authentication": {
+    "type": "basic",
+    "users": {
+      "user": {
+        "username": "user",
+        "password": "password",
+        "roles": ["USER"]
+      },
+      "admin": {
+        "username": "admin",
+        "password": "admin123",
+        "roles": ["USER", "ADMIN"]
+      }
+    }
+  },
+  "supported_formats": ["jpg", "jpeg", "png", "gif", "bmp", "webp"],
+  "max_file_size": "10MB",
+  "max_request_size": "50MB"
+}
